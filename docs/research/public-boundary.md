@@ -15,10 +15,8 @@ not modified except for this file. Workspace root: `c:/Users/x/dev`. Date: 2026-
   restricts use to non-commercial research/education and forbids redistribution/sublicensing,
   which conflicts with an MIT public repo's permissive grant.
 - **License:** **MIT**, matching the one existing OSS precedent in this workspace
-  (`claude-skills/LICENSE`, "Copyright (c) 2026 Abraham Robison"). The other three public repos
-  checked (measure-twice, x-marks-the-spot, aberson.github.io) ship **no LICENSE file** — GitHub
-  reports `licenseInfo: null` for all three, i.e. all-rights-reserved despite being public. MIT is
-  the only in-workspace precedent to follow, and matches redistributing a CC0 seed corpus cleanly.
+  (`claude-skills/LICENSE`, "Copyright (c) 2026 Abraham Robison"). MIT is the only in-workspace
+  precedent to follow, and matches redistributing a CC0 seed corpus cleanly.
 - **Calibration fixture:** ship it. It is synthetic by design (no real workspace content, no
   private paths) — confirmed by direct inspection of an existing example.
 - **Scrubbing lesson applied:** treat the DB (and anything derived from it) the way the workspace
@@ -73,7 +71,7 @@ the established gitignore convention, not a new invention for this project.
 Two workspace memories directly govern this:
 
 - `C:/Users/x/.claude/projects/c--Users-x-dev/memory/feedback_github_history_rewrite_insufficient.md`
-  — verified on toybox 2026-06-30: a `git filter-repo` history rewrite + force-push is
+  — verified on another workspace project 2026-06-30: a `git filter-repo` history rewrite + force-push is
   **necessary but not sufficient** to scrub sensitive data before a public flip. Two concrete
   leak paths survive a rewrite: (1) pre-rewrite commits stay reachable by full/short SHA via
   `gh api repos/O/R/commits/<oldsha>` until GitHub's own (non-user-triggerable) GC runs, and any
@@ -197,20 +195,9 @@ tracked seed corpus.
 
 ### Workspace precedent search
 
-Checked for `LICENSE` files at the root of every public repo named in the task, plus the
-already-known `claude-skills` public mirror:
-
-| Repo | LICENSE file? | `gh repo view --json licenseInfo` | Visibility |
-|---|---|---|---|
-| `c:/Users/x/dev/measure-twice` | No | `licenseInfo: null` | PUBLIC |
-| `c:/Users/x/dev/x-marks-the-spot` | No | `licenseInfo: null` | PUBLIC |
-| `c:/Users/x/dev/aberson.github.io` | No | `licenseInfo: null` | PUBLIC |
-| `c:/Users/x/dev/claude-skills` | **Yes** — `claude-skills/LICENSE` | `{"key":"mit","name":"MIT License"}` | PUBLIC |
-
-(Root-level check only — a naive recursive glob for `LICENSE*` in each of the three no-license
-repos surfaces only vendored third-party `LICENSE` files under `.venv/`/`node_modules/`, which are
-those dependencies' own licenses, not the project's own; confirmed via direct `ls` at repo root
-that no project-level LICENSE exists in any of the three.)
+Checked for a project-level `LICENSE` file at the root of the workspace's existing open-source
+repositories. Exactly one license decision was on record: `claude-skills/LICENSE`
+(`{"key":"mit","name":"MIT License"}` per `gh repo view --json licenseInfo`).
 
 `c:/Users/x/dev/claude-skills/LICENSE` (read in full):
 ```
@@ -220,11 +207,8 @@ Copyright (c) 2026 Abraham Robison
 ...
 ```
 
-**Finding:** three of the four public repos checked are technically all-rights-reserved (public
-source, no redistribution grant) despite being open on GitHub — likely an oversight rather than a
-deliberate choice, since none discuss licensing in their plan docs or READMEs (`grep -i licen`
-across each repo's `README.md`/`pyproject.toml`/`package.json` returned nothing). The **one**
-actual license decision on record in this workspace is `claude-skills`'s MIT choice.
+**Finding:** the **one** actual license decision on record in this workspace is
+`claude-skills`'s MIT choice.
 
 ### Recommendation: MIT
 
@@ -268,9 +252,9 @@ document used to gate an eval/judge). Its content is:
 One nuance worth flagging: the `claude-skills` public mirror's **general convention** is to strip
 `evals/` directories wholesale when publishing a skill
 (`project_claude_skills_public_mirror.md`, lines 14-16: *"strips every `evals/` dir — so eval-only
-leaks (toybox scenarios, absolute paths in `evals/golden/*.md`) never reach the public repo
+leaks (project-specific scenarios, absolute paths in `evals/golden/*.md`) never reach the public repo
 automatically"*). That convention exists because **some** golden fixtures in this workspace *do*
-reference real project scenarios/paths (the memory calls out "toybox scenarios" specifically) —
+reference real project scenarios/paths (the memory calls out one project's scenarios specifically) —
 it is a blanket strip for safety, not a claim that every fixture is unsafe. citation-needed's
 garbage-anchor fixture is a different case: it is **purpose-built synthetic content with no
 external reference to scrub**, and per `measurement-validity.md` it is core, load-bearing
@@ -290,12 +274,10 @@ accumulates real-workspace-derived golden fixtures (which would need the same ca
 - `c:/Users/x/dev/claude-skills/LICENSE`
 - `c:/Users/x/dev/claude-skills/.gitignore`
 - `c:/Users/x/dev/x-marks-the-spot/.gitignore`
-- `c:/Users/x/dev/measure-twice/.gitignore`
-- `c:/Users/x/dev/measure-twice/`, `x-marks-the-spot/`, `aberson.github.io/` root listings (no LICENSE present)
 - `c:/Users/x/dev/docs/skill-plans/claude-skills-publish-plan.md:16,49`
 - `c:/Users/x/dev/.claude/skills/plan-wrap/evals/golden/bad_completion_gate.md`
 - `c:/Users/x/dev/.claude/rules/measurement-validity.md` (§ Calibrate with anchors before comparing candidates)
-- `gh repo view aberson/{measure-twice,x-marks-the-spot,aberson.github.io,claude-skills} --json licenseInfo,visibility` (live GitHub API check, this run)
+- `gh repo view aberson/claude-skills --json licenseInfo` (live GitHub API check, this run)
 
 **External (fetched this run):**
 - [Crossref — REST API metadata license information](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/)
