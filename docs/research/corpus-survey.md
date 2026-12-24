@@ -241,9 +241,7 @@ citation-needed should be able to isolate and cite independently of its neighbor
 ### Count
 - `plan.md` or `master_plan.md` **at a project root** (the canonical entry-plan location per
   `.claude/rules/descriptor-contract.md` §4): 12 root-level `plan.md` files sampled directly
-  (`aberson.github.io`, `always-best-estimates`, `applied_learning`, `b2_project_goblin`,
-  `coding_without_pants`, `measure-twice`, `on-brand`, `pta_finance`, `shake_spear`,
-  `void_furnace`, `walkies`, `x-marks-the-spot`).
+  (one per project, across 12 workspace projects; project names omitted).
 - **All** `plan.md`/`master_plan.md` workspace-wide (any depth, any project, excluding
   vendored/archive dirs): **61**.
 - **All** `documentation/*-plan.md`-shaped feature/phase plans workspace-wide: **88**.
